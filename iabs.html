@@ -40,6 +40,18 @@
 
   <script>
     // Optional privacy-friendly tracking â€” see /wire/index.html for the snippet.
+    // Count this document open in GoatCounter, then redirect. A beacon is used so
+    // the ping lands before we navigate away. Honors the same #skipgc opt-out —
+    // set it once on files.mikespear.com/docs.html#skipgc.
+    try {
+      if (localStorage.getItem('skipgc') !== 't') {
+        var u = 'https://mikespear.goatcounter.com/count'
+              + '?p=' + encodeURIComponent(location.pathname)
+              + '&r=' + encodeURIComponent(document.referrer);
+        if (navigator.sendBeacon) navigator.sendBeacon(u);
+        else new Image().src = u + '&rnd=' + Math.random();
+      }
+    } catch (e) {}
     window.location.replace('/info-about-brokerage-services-2025.pdf');
   </script>
 </body>

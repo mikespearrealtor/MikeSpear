@@ -42,19 +42,19 @@
   <p>Opening the Wire Fraud Noticeâ€¦ <a href="/wire-fraud-warning-2026.pdf">Click here if it doesn't load.</a></p>
 
   <script>
-    // ---- Optional: privacy-friendly click tracking ----------------
-    // Uncomment and add your GoatCounter (or Plausible) site to see how
-    // often clients open this doc. The 250ms delay lets the ping land
-    // before the page navigates away. Leave commented for instant redirect.
-    //
-    // var s=document.createElement('script');
-    // s.setAttribute('data-goatcounter','https://YOURNAME.goatcounter.com/count');
-    // s.async=true; s.src='//gc.zgo.at/count.js';
-    // document.head.appendChild(s);
-    // setTimeout(function(){ window.location.replace('/wire-fraud-warning-2026.pdf'); }, 250);
-    // ---------------------------------------------------------------
-
-    // Default: instant redirect (remove this line if you enable tracking above)
+    // Count this document open in GoatCounter, then redirect. A beacon is used so
+    // the ping lands even though we navigate away immediately (an async <script>
+    // tag would not load in time). Honors the same #skipgc opt-out as the other
+    // pages — set it once on files.mikespear.com/docs.html#skipgc.
+    try {
+      if (localStorage.getItem('skipgc') !== 't') {
+        var u = 'https://mikespear.goatcounter.com/count'
+              + '?p=' + encodeURIComponent(location.pathname)
+              + '&r=' + encodeURIComponent(document.referrer);
+        if (navigator.sendBeacon) navigator.sendBeacon(u);
+        else new Image().src = u + '&rnd=' + Math.random();
+      }
+    } catch (e) {}
     window.location.replace('/wire-fraud-warning-2026.pdf');
   </script>
 </body>

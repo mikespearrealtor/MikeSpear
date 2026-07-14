@@ -262,6 +262,14 @@
       }
     }
   </style>
+  <script>
+    // Exclude your own visits: load any page once with #skipgc (undo with #countgc).
+    // Note: this is per-domain, so set it here on files.mikespear.com too, not just links.
+    if (location.hash === '#skipgc') localStorage.setItem('skipgc', 't');
+    if (location.hash === '#countgc') localStorage.removeItem('skipgc');
+  </script>
+  <script data-goatcounter="https://mikespear.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
